@@ -2508,6 +2508,7 @@ const tube=()=>yw||(yw=new Promise((ok,no)=>{if(window.YT?.Player)return ok();wi
 let pw;const player=()=>pw||(pw=tube().then(()=>new Promise((ok,no)=>{const w=setTimeout(()=>{pw=null;no()},15000);yp=new YT.Player('yp',{width:'100%',height:'100%',playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3,hl:'vi',origin:location.origin},events:{onReady(){clearTimeout(w);ok(yp)},onStateChange:onState,onError:e=>fail(e.data)}})})).catch(e=>{pw=null;throw e}));
 const now=()=>+yp?.getCurrentTime?.()||0,len=()=>+yp?.getDuration?.()||0;
 async function load(s){cur=s;const me=++tok;st.rate=1;st.play=false;$('idle').hidden=true;$('scene').style.display='none';$('scr').hidden=false;$('msg').hidden=true;tell();
+ if(location.protocol==='file:')return note('Đây là file mở từ máy nên YouTube không cho phát (lỗi 153). Hãy đăng trang lên GitHub rồi mở bằng đường dẫn github.io.',`<a class="b" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.id}">Mở tạm trên YouTube</a>`);
  try{await player()}catch{if(me===tok)note('Chưa mở được máy phát YouTube. Kiểm tra mạng.','<button class="go" data-re>Thử lại</button>');return}if(me!==tok)return;
  yp.loadVideoById(s.id);yp.setVolume(st.vol);yp.unMute?.();if(has(s.id))put(songs.get(s.id),{plays:songs.get(s.id).plays+1});lock();
  clearTimeout(alone);alone=setTimeout(()=>{if(me===tok&&[-1,5].includes(yp.getPlayerState())&&!navigator.userActivation?.hasBeenActive)$('tap').hidden=false},3500)}
@@ -2575,6 +2576,6 @@ $('mob').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
 /* mở trang: nhận mã phòng từ mã QR, nhận link chia sẻ từ ứng dụng YouTube */
 {const h=location.hash.match(/^#p=([A-Z0-9]{10})$/),sp=new URLSearchParams(location.search),sh=['url','text','title'].map(k=>sp.get(k)||'').join(' ');if(h||sh.trim())history.replaceState(null,'',location.pathname);
  merge([]);show('lib');tabs();if(h&&h[1]!==room)join(h[1]);else setMode(ls.g('mode','tv')==='remote'&&host?'remote':'tv');if(links(sh).vid.length)bring(sh);
- if(location.protocol==='file:')note('Trang này cần mở từ địa chỉ web thì YouTube mới phát.')}
+ if(location.protocol==='file:')note('Đây là file mở từ máy nên YouTube không cho phát (lỗi 153). Hãy đăng trang lên GitHub rồi mở bằng đường dẫn github.io.')}
 }
 </script></body></html>
